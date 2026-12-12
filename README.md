@@ -4,17 +4,11 @@ UltraGrade — плагин цветокоррекции для Adobe After Effe
 
 В версии 0.6.4 режим **Auto (Project)** подхватывает рабочее пространство проекта из OCIO или ICC. ACEScg, sRGB и Linear sRGB можно выбрать вручную. **Vibrance** регулирует насыщенность приглушённых цветов. Пипетка **Sample color** добавляет точки к выбранной селективной кривой. **Color Warper** меняет оттенок и насыщенность узлами анимируемой сетки.
 
-## До и после
+## Панель в After Effects
 
-Слева исходный синтетический кадр, справа обработка в UltraGrade.
+В Effect Controls открыт раздел **Color → Primaries**. В нём видны **Working Space** в режиме **Auto (Project)**, тональные настройки и Vibrance. Ниже расположен раздел **Creative** с Midtone Detail и зерном.
 
-**Vibrance**
-
-![Сравнение кадра до и после Vibrance](assets/vibrance.png)
-
-**Color Warper**
-
-![Сравнение кадра до и после Color Warper](assets/color-warper.png)
+<img src="assets/ultragrade-primaries.png" width="400" alt="Панель UltraGrade в After Effects с раскрытым разделом Color → Primaries и настройкой Auto (Project)">
 
 ## Загрузка
 
