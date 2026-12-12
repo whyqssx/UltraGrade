@@ -19,12 +19,11 @@ Set **Working space** to **Auto (Project)** to use the project's working color s
 
 ## Installation
 
-Quit After Effects and extract the ZIP. Replace any previous UltraGrade or ACES Grade installation so After Effects loads a single copy.
-
-- **macOS.** Copy `macos-arm64/ACESGrade.plugin` to `~/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/ACESGrade/`. The bundle is ad hoc signed. Apple notarization is pending.
-- **Windows.** Copy `windows-x64/cuda-preview/UltraGrade.aex` to `C:\Program Files\Adobe\Common\Plug-ins\7.0\MediaCore\UltraGrade\`. Windows may ask for administrator permission.
-
-Reopen After Effects and select **Effect → Color Correction → UltraGrade**.
+1. Quit After Effects and unzip the download.
+2. Copy your platform's plugin to the folder below. Create the folder if needed and replace any older UltraGrade or ACES Grade copy.
+   - **macOS** — Copy `macOS/ACESGrade.plugin` to `~/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/ACESGrade/`.
+   - **Windows** — Copy `Windows/UltraGrade.aex` to `C:\Program Files\Adobe\Common\Plug-ins\7.0\MediaCore\UltraGrade\`.
+3. Reopen After Effects and choose **Effect → Color Correction → UltraGrade**.
 
 ## Validation
 
