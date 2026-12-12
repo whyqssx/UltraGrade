@@ -1,34 +1,31 @@
 # UltraGrade
 
-UltraGrade — плагин цветокоррекции для Adobe After Effects.
+UltraGrade is a color grading plugin for Adobe After Effects. It includes primaries, color wheels, RGB and selective curves, Color Warper, midtone detail, and grain.
 
-## Панель в After Effects
+## Effect Controls
 
-В верхней части панели **Working space** установлен в **Auto (Project)**. В этом режиме UltraGrade использует рабочее цветовое пространство проекта. В **Color → Primaries** можно настроить экспозицию, баланс белого, контраст и насыщенность. В **Creative** находятся **Detail** и **Grain**.
+Set **Working space** to **Auto (Project)** to use the project's working color space. Adjust exposure, white balance, contrast, and saturation in **Color → Primaries**. Find **Detail** and **Grain** under **Creative**.
 
-<img src="assets/ultragrade-primaries.png" width="400" alt="Панель UltraGrade в After Effects с раскрытым разделом Color → Primaries и настройкой Auto (Project)">
+<img src="assets/ultragrade-primaries.png" width="400" alt="UltraGrade in After Effects showing Auto (Project), Primaries, and Creative">
 
-## Загрузка
+## Download 0.6.4
 
-В [Releases](https://github.com/whyqssx/UltraGrade/releases) ищите `UltraGrade-0.6.4-macOS-Windows.zip`. Сборка 0.6.4 сейчас находится в черновике. Черновики в Releases видны сопровождающим с правом записи.
+[Download the macOS and Windows ZIP](https://github.com/whyqssx/UltraGrade/releases/download/v0.6.4/UltraGrade-0.6.4-macOS-Windows.zip) · [SHA-256 checksum](https://github.com/whyqssx/UltraGrade/releases/download/v0.6.4/UltraGrade-0.6.4-macOS-Windows.zip.sha256)
 
-| Платформа | Какую сборку выбрать |
+| Platform | Included build |
 | --- | --- |
-| macOS 14+ на Apple Silicon | `macos-arm64/ACESGrade.plugin` с Metal и CPU |
-| Windows x64 | `windows-x64/cpu/UltraGrade.aex` для рендера на CPU |
-| Windows x64 с NVIDIA Blackwell (SM 12.0) | `windows-x64/cuda-preview/UltraGrade.aex` для экспериментального CUDA-рендера с переходом на CPU |
+| macOS 14+ on Apple Silicon | Metal with CPU fallback |
+| Windows x64 with NVIDIA Blackwell (SM 12.0) | Experimental CUDA build with integrated CPU fallback |
 
-Для проверки загрузки сравните SHA-256 ZIP с [контрольной суммой](UltraGrade-0.6.4-macOS-Windows.zip.sha256). На macOS используйте `shasum -a 256 UltraGrade-0.6.4-macOS-Windows.zip`. В PowerShell используйте `Get-FileHash .\UltraGrade-0.6.4-macOS-Windows.zip -Algorithm SHA256`.
+## Installation
 
-## Установка
+Quit After Effects and extract the ZIP. Replace any previous UltraGrade or ACES Grade installation so After Effects loads a single copy.
 
-Закройте After Effects и распакуйте ZIP. Если UltraGrade или ACES Grade уже установлен, замените прежнюю копию, чтобы в After Effects был один экземпляр эффекта.
+- **macOS.** Copy `macos-arm64/ACESGrade.plugin` to `~/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/ACESGrade/`. The bundle is ad hoc signed. Apple notarization is pending.
+- **Windows.** Copy `windows-x64/cuda-preview/UltraGrade.aex` to `C:\Program Files\Adobe\Common\Plug-ins\7.0\MediaCore\UltraGrade\`. Windows may ask for administrator permission.
 
-- **macOS.** Скопируйте `ACESGrade.plugin` в `~/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/ACESGrade/`. При необходимости создайте папку. Сборка имеет подпись ad hoc и ожидает нотариализации Apple.
-- **Windows.** Скопируйте один выбранный `UltraGrade.aex` в `C:\Program Files\Adobe\Common\Plug-ins\7.0\MediaCore\UltraGrade\`. Для записи в Program Files могут потребоваться права администратора.
+Reopen After Effects and select **Effect → Color Correction → UltraGrade**.
 
-Откройте After Effects и найдите **UltraGrade** в **Effect → Color Correction**.
+## Validation
 
-## Статус проверки
-
-Сборка macOS прошла тесты с реальным Metal на Apple M4 Pro. Обе нативные Windows-сборки прошли тесты ядра и тестового хоста. Загрузку этих сборок в After Effects и рендер CUDA внутри AE ещё предстоит проверить.
+The macOS build passed the native host tests and GPU tests on Apple M4 Pro. The Windows CUDA build passed six native Windows test suites covering the core and plugin host. Validation of these packaged builds in After Effects is pending.
